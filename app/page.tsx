@@ -82,7 +82,7 @@ export default function Page() {
       <div className="mt-4 ">
         <p>
           <a
-            href="/BilalAhmad'sCV.pdf"
+            href="/Bilal-CV.pdf"
             download
             className=" text-sm font-medium text-blue-500 hover:text-blue-600 underline inline-flex items-center gap-1"
           >

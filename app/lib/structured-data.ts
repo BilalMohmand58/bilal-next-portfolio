@@ -1,4 +1,4 @@
-import { metaData, skills, socialLinks } from "app/config";
+import { metaData, phoneNumber, skills, socialLinks } from "app/config";
 import type { Project } from "app/projects/project-data";
 import {
   education,
@@ -10,6 +10,7 @@ const sameAs = [
   socialLinks.github,
   socialLinks.instagram,
   socialLinks.linkedin,
+  socialLinks.whatsapp,
 ].map((url) => url.split("?")[0]);
 
 export function personSchema() {
@@ -23,6 +24,7 @@ export function personSchema() {
     jobTitle: metaData.jobTitle,
     description: metaData.description,
     email: "bilalahmadkhan1729@gmail.com",
+    telephone: phoneNumber,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Islamabad",

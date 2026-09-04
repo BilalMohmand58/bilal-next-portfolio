@@ -15,11 +15,11 @@ export const workExperiences: WorkExperience[] = [
     startYear: "May, 2025",
     endYear: "Present",
     description:
-      "Building and maintaining production applications across frontend and backend with the MERN/MEAN stack — fintech, AI CRM, and enterprise HR systems.",
+      "Building and maintaining production applications across frontend and backend with MERN, PERN, and MEAN stacks — fintech, AI CRM, and enterprise HR systems.",
     highlights: [
-      "Shipped Amanapay payment features, API integrations, and secure transaction UIs",
-      "Built and maintained RediDial AI CRM with multi-tenant architecture, messaging, and lead workflows",
-      "Implemented HRMS modules for employees, attendance, and role-based access control",
+      "Shipped Amanapay (MERN) payment features, API integrations, and secure transaction UIs",
+      "Built and maintained RediDial AI CRM (PERN) with multi-tenant architecture, messaging, and lead workflows",
+      "Implemented HRMS (MEAN) modules for employees, attendance, and role-based access control",
       "Recognized with the Best Performance award",
     ],
     url: "https://sterlingstech.com/",
@@ -36,6 +36,7 @@ export const workExperiences: WorkExperience[] = [
       "Maintained production features across API integration, auth flows, and dynamic dashboards",
       "Delivered responsive UI components with React.js and Next.js",
     ],
+    url: "https://www.bredwares.com/",
   },
   {
     company: "Agile Vectors",
@@ -48,6 +49,7 @@ export const workExperiences: WorkExperience[] = [
       "Worked on Hello Entertainer — API integration and frontend with Next.js",
       "Contributed to Sanabil mobile-financing flows using modern web stack",
     ],
+    url: "https://www.agilevectors.com/",
   },
   {
     company: "Maidaan",
@@ -61,6 +63,7 @@ export const workExperiences: WorkExperience[] = [
       "Optimised structure and performance for engagement and search rankings",
       "Collaborated with Git-based workflows for ongoing site maintenance",
     ],
+    url: "https://www.themaidaan.com/",
   },
 ];
 

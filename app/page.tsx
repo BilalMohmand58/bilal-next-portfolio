@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Download, ArrowUpRight, Mail } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { metaData, skills, socialLinks } from "./config";
 import { featuredProjects } from "./projects/project-data";
 import { workExperiences, education } from "./works/work-experience-data";
@@ -72,11 +73,20 @@ export default function Page() {
               <Download size={14} />
             </a>
             <a
+              href={socialLinks.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink hover:border-accent hover:text-accent transition-colors"
+            >
+              <FaWhatsapp size={16} />
+              WhatsApp
+            </a>
+            <a
               href={socialLinks.email}
               className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors px-2"
             >
               <Mail size={14} />
-              Contact
+              Email
             </a>
           </div>
         </div>
@@ -251,6 +261,15 @@ export default function Page() {
             {education.school}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={socialLinks.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-accent hover:underline underline-offset-4"
+            >
+              WhatsApp
+            </a>
+            <span className="text-line">·</span>
             <a
               href={socialLinks.linkedin}
               target="_blank"

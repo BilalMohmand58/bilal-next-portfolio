@@ -20,7 +20,7 @@ export const projects: Project[] = [
     description:
       "Secure fintech platform for digital payments — wallets, transfers, transaction history, and API integrations with a responsive dashboard UI.",
     category: "product",
-    tags: ["Fintech", "React", "Next.js", "APIs", "Auth"],
+    tags: ["Fintech", "MERN", "APIs", "Auth"],
     accent: "#0d9488",
     liveUrl: "https://app.amanapay.so/login",
     image: "/previews/amanapay.png",
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     description:
       "AI-powered multi-tenant CRM with intelligent call handling, messaging, lead management, and automated workflows built to scale.",
     category: "product",
-    tags: ["AI", "CRM", "Multi-tenant", "React", "Node.js"],
+    tags: ["AI", "CRM", "Multi-tenant", "PERN"],
     accent: "#0369a1",
     liveUrl: "https://crm.redidial.ai/",
     image: "/previews/redidial.png",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     description:
       "Enterprise HR platform with employee management, attendance, role-based access, and secure portals for HR, ESS, and admin.",
     category: "product",
-    tags: ["HR", "RBAC", "MERN", "Dashboards"],
+    tags: ["HR", "RBAC", "MEAN", "Dashboards"],
     accent: "#1d4ed8",
     liveUrl: "https://hrms.balitech.org/",
     image: "/previews/hrms.png",
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     description:
       "Reality-TV gaming platform with fantasy contests, team selection, wallet and payment flows, winnings, invitations, and admin tools.",
     category: "product",
-    tags: ["Gaming", "Payments", "React", "APIs"],
+    tags: ["Gaming", "Payments", "Next.js", "Full Stack"],
     accent: "#b45309",
     liveUrl: "https://fantasyreality.org/",
     image: "/previews/fantasy.png",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     description:
       "AI-powered learning platform with course and content workflows, authentication, API integrations, and responsive interfaces.",
     category: "product",
-    tags: ["AI", "Learning", "APIs", "Auth"],
+    tags: ["AI", "Python", "Express", "React"],
     accent: "#0f766e",
     githubUrl: "https://github.com/BilalMohmand58/scribe-nlp-mini-project",
   },

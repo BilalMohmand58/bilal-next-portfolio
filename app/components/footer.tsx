@@ -6,6 +6,7 @@ import {
   FaGithub,
   FaInstagram,
   FaLinkedinIn,
+  FaWhatsapp,
 } from "react-icons/fa6";
 import { TbMailFilled } from "react-icons/tb";
 import { socialLinks } from "app/config";
@@ -56,6 +57,11 @@ function SocialLinks() {
         href={socialLinks.linkedin}
         icon={FaLinkedinIn}
         label="Bilal Ahmad on LinkedIn"
+      />
+      <SocialLink
+        href={socialLinks.whatsapp}
+        icon={FaWhatsapp}
+        label="Chat with Bilal Ahmad on WhatsApp"
       />
       <SocialLink
         href={socialLinks.email}

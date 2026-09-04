@@ -1,6 +1,6 @@
 import "./global.css";
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import { Syne, DM_Sans } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { Navbar } from "./components/nav";
 import { Analytics } from "@vercel/analytics/react";
@@ -9,15 +9,45 @@ import Footer from "./components/footer";
 import { ThemeProvider } from "./components/theme-switch";
 import { metaData } from "./config";
 
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(metaData.baseUrl),
   title: {
     default: metaData.title,
-    template: `%s | ${metaData.title}`,
+    template: `%s | ${metaData.name}`,
   },
   description: metaData.description,
+  authors: [{ name: metaData.name, url: metaData.baseUrl }],
+  creator: metaData.name,
+  publisher: metaData.name,
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": `${metaData.baseUrl}/rss.xml`,
+      "application/atom+xml": `${metaData.baseUrl}/atom.xml`,
+      "application/feed+json": `${metaData.baseUrl}/feed.json`,
+    },
+  },
   openGraph: {
-    images: metaData.ogImage,
+    images: [
+      {
+        url: metaData.ogImage,
+        width: 1200,
+        height: 630,
+        alt: metaData.title,
+      },
+    ],
     title: metaData.title,
     description: metaData.description,
     url: metaData.baseUrl,
@@ -37,15 +67,27 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: metaData.name,
     card: "summary_large_image",
+    title: metaData.title,
+    description: metaData.description,
+    images: [metaData.ogImage],
+    creator: metaData.twitterHandle,
+    site: metaData.twitterHandle,
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
+    apple: "/favicon.ico",
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
   },
 };
 
-const cx = (...classes) => classes.filter(Boolean).join(" ");
+const cx = (...classes: Array<string | false | undefined>) =>
+  classes.filter(Boolean).join(" ");
 
 export default function RootLayout({
   children,
@@ -55,7 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cx(GeistSans.variable, GeistMono.variable)}
+      className={cx(syne.variable, dmSans.variable, GeistMono.variable)}
       suppressHydrationWarning
     >
       <head>
@@ -79,7 +121,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="antialiased flex flex-col items-center justify-center mx-auto mt-2 lg:mt-8 mb-20 lg:mb-40"
+        className="antialiased relative flex flex-col items-center justify-start mx-auto min-h-screen font-sans"
         suppressHydrationWarning
       >
         <ThemeProvider
@@ -88,7 +130,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="flex-auto min-w-0 mt-2 md:mt-6 flex flex-col px-6 sm:px-4 md:px-0 max-w-[760px] w-full">
+          <main className="relative z-10 flex-auto min-w-0 flex flex-col px-5 sm:px-6 md:px-8 max-w-content w-full pb-10">
             <Navbar />
             {children}
             <Footer />

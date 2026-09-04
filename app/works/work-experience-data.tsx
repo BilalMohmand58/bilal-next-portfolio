@@ -4,18 +4,25 @@ export interface WorkExperience {
   startYear: string;
   endYear?: string;
   description: string;
+  highlights?: string[];
   url?: string;
 }
 
 export const workExperiences: WorkExperience[] = [
   {
     company: "Sterlings Tech",
-    title: "Full Stack Developer",
+    title: "Software Engineer",
     startYear: "May, 2025",
     endYear: "Present",
     description:
-      "Developing and maintaining scalable web applications utalizing MERN/MEAN stack, integrating APIs, and working with both frontend and backend technologies.",
-    url: "#",
+      "Building and maintaining production applications across frontend and backend with the MERN/MEAN stack — fintech, AI CRM, and enterprise HR systems.",
+    highlights: [
+      "Shipped Amanapay payment features, API integrations, and secure transaction UIs",
+      "Built and maintained RediDial AI CRM with multi-tenant architecture, messaging, and lead workflows",
+      "Implemented HRMS modules for employees, attendance, and role-based access control",
+      "Recognized with the Best Performance award",
+    ],
+    url: "https://sterlingstech.com/",
   },
   {
     company: "Bredwares Technologies",
@@ -23,17 +30,24 @@ export const workExperiences: WorkExperience[] = [
     startYear: "Sept, 2024",
     endYear: "March, 2025",
     description:
-      "Developing and maintaining scalable web applications, integrating APIs, and working with both frontend and backend technologies.",
-    url: "#",
+      "Built application backends and desktop tooling from scratch, with ongoing maintenance and feature delivery.",
+    highlights: [
+      "Built Ytmatic web app and Tracker Electron desktop app from scratch",
+      "Maintained production features across API integration, auth flows, and dynamic dashboards",
+      "Delivered responsive UI components with React.js and Next.js",
+    ],
   },
   {
     company: "Agile Vectors",
-    title: "Mern Stack Developer [Apprenticeship]",
+    title: "MERN Stack Developer [Apprenticeship]",
     startYear: "Aug, 2024",
     endYear: "Sept, 2024",
     description:
-      "Worked on the Hello Entertainer project, handling API integration and frontend development using Next.js. Also contributed to the Sanabil project, applying modern web technologies and collaborating on project implementation.",
-    url: "#",
+      "Contributed to client platforms with API integration and Next.js frontend development.",
+    highlights: [
+      "Worked on Hello Entertainer — API integration and frontend with Next.js",
+      "Contributed to Sanabil mobile-financing flows using modern web stack",
+    ],
   },
   {
     company: "Maidaan",
@@ -41,7 +55,18 @@ export const workExperiences: WorkExperience[] = [
     startYear: "July, 2023",
     endYear: "Aug, 2024",
     description:
-      "Developed and maintained responsive websites, focusing on performance, security, and SEO. Collaborated using Git for version control and streamlined site maintenance.",
-    url: "#",
+      "Developed and maintained responsive, SEO-optimised marketing and e-commerce websites with a focus on performance and maintainability.",
+    highlights: [
+      "Built dynamic frontends with HTML, CSS, JavaScript, React.js, and Next.js",
+      "Optimised structure and performance for engagement and search rankings",
+      "Collaborated with Git-based workflows for ongoing site maintenance",
+    ],
   },
 ];
+
+export const education = {
+  degree: "BS Software Engineering",
+  year: "2024",
+  school:
+    "Shaheed Zulfikar Ali Bhutto Institute of Science and Technology (SZABIST), Islamabad",
+};

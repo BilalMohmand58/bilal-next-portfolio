@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getBlogPosts } from "app/lib/posts";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Blog",
-  description: "Bilal Ahmad's Blog",
+  description:
+    "Articles on Next.js, React, serverless functions, and modern web development by Bilal Ahmad.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default function BlogPosts() {

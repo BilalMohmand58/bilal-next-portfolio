@@ -4,7 +4,15 @@ import { ImageGrid } from "app/components/image-grid";
 
 export const metadata: Metadata = {
   title: "Photos",
-  description: "My Photos",
+  description:
+    "Travel and photography from Bilal Ahmad — architecture, landmarks, and places worth pausing for.",
+  alternates: {
+    canonical: "/photos",
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function Photos() {

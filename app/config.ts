@@ -2,9 +2,12 @@ export const metaData = {
   baseUrl: "https://blal.dev",
   title: "Bilal Ahmad | Software Engineer",
   name: "Bilal Ahmad",
-  ogImage: "/opengraph-image.jpg",
+  jobTitle: "Software Engineer",
+  location: "Islamabad, Pakistan",
+  ogImage: "/og",
   description:
-    "Hi, I'm Bilal Ahmad [ Software Engineer , Full Stack Developer ] I Develop and Design, User Interfaces and Web Applications",
+    "Software Engineer & Full Stack Developer building fintech, AI-powered products, and production web apps with React, Next.js, and Node.js.",
+  twitterHandle: "@BilalMohmand58",
 };
 
 export const socialLinks = {
@@ -14,3 +17,19 @@ export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/bilal-ahmad-323403203/",
   email: "mailto:bilalahmadkhan1729@gmail.com",
 };
+
+export const skills = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Nest.js",
+  "MongoDB",
+  "PostgreSQL",
+  "GraphQL",
+  "Tailwind CSS",
+  "Docker",
+  "AWS",
+  "Fintech",
+  "AI",
+];

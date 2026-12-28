@@ -9,6 +9,9 @@ type ProjectPreviewProps = {
   title: string;
   accent: string;
   className?: string;
+  sizes?: string;
+  /** Wider frame, so large screenshots keep their edges. */
+  wide?: boolean;
 };
 
 function getHostname(url?: string) {
@@ -26,6 +29,8 @@ export function ProjectPreview({
   title,
   accent,
   className = "",
+  sizes = "(max-width: 640px) 100vw, 240px",
+  wide = false,
 }: ProjectPreviewProps) {
   const [failed, setFailed] = useState(false);
   const hostname = getHostname(url);
@@ -47,14 +52,16 @@ export function ProjectPreview({
         </span>
       </div>
 
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0a0a]">
+      <div className={`relative w-full overflow-hidden bg-[#0a0a0a] ${
+          wide ? "aspect-video" : "aspect-[16/10]"
+        }`}>
         {showImage ? (
           <Image
             src={image!}
             alt={`${title} website preview`}
             fill
-            sizes="(max-width: 640px) 100vw, 200px"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes={sizes}
+            className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
             onError={() => setFailed(true)}
           />
         ) : (

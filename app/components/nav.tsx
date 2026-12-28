@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeSwitch } from "./theme-switch";
 import { metaData } from "../config";
@@ -13,6 +14,9 @@ const navItems = {
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isCurrent = (path: string) =>
+    path === "/" ? pathname === "/" : pathname.startsWith(path);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -31,6 +35,7 @@ export function Navbar() {
           <button
             onClick={toggleMenu}
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
             className="md:hidden flex items-center justify-center p-2 rounded-md text-muted"
           >
             {!isMenuOpen ? (
@@ -77,7 +82,8 @@ export function Navbar() {
               key={path}
               href={path}
               onClick={() => setIsMenuOpen(false)}
-              className="text-sm text-muted hover:text-ink transition-colors py-2 md:py-0 relative after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full"
+              aria-current={isCurrent(path) ? "page" : undefined}
+              className="text-sm text-muted aria-[current]:text-accent hover:text-ink transition-colors py-2 md:py-0 relative after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full"
             >
               {name}
             </Link>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getBlogPosts } from "./lib/posts";
 import { metaData } from "./config";
+import { productProjects } from "./projects/project-data";
 
 const BaseUrl = metaData.baseUrl.endsWith("/")
   ? metaData.baseUrl
@@ -13,6 +14,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
+
+  const caseStudies: MetadataRoute.Sitemap = productProjects.map(
+    ({ slug }) => ({
+      url: `${BaseUrl}projects/${slug}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })
+  );
 
   const routes: MetadataRoute.Sitemap = [
     {
@@ -41,5 +50,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...routes, ...blogs];
+  return [...routes, ...caseStudies, ...blogs];
 }

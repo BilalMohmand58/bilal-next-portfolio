@@ -1,67 +1,87 @@
 export interface WorkExperience {
   company: string;
   title: string;
+  location: string;
   startYear: string;
   endYear?: string;
   description: string;
   highlights?: string[];
+  award?: string;
   url?: string;
 }
 
 export const workExperiences: WorkExperience[] = [
   {
+    company: "Genesis Engineering",
+    title: "Software Developer",
+    location: "Rawalpindi",
+    startYear: "Sep 2026",
+    endYear: "Present",
+    description: "Building enterprise applications with React and .NET.",
+    highlights: [
+      "Build frontend features in React and backend services in C# and ASP.NET",
+      "Write and manage database operations in Microsoft SQL Server",
+      "Develop cloud-based applications on Microsoft Azure",
+    ],
+  },
+  {
     company: "Sterlings Tech",
     title: "Software Engineer",
-    startYear: "May, 2025",
-    endYear: "Present",
+    location: "Islamabad",
+    startYear: "May 2025",
+    endYear: "Sep 2026",
     description:
-      "Building and maintaining production applications across frontend and backend with MERN, PERN, and MEAN stacks — fintech, AI CRM, and enterprise HR systems.",
+      "Built and ran production applications in fintech, AI and HR, across frontend, backend and deployment.",
     highlights: [
-      "Shipped Amanapay (MERN) payment features, API integrations, and secure transaction UIs",
-      "Built and maintained RediDial AI CRM (PERN) with multi-tenant architecture, messaging, and lead workflows",
-      "Implemented HRMS (MEAN) modules for employees, attendance, and role-based access control",
-      "Recognized with the Best Performance award",
+      "Built and maintained Amanapay, the RediDial AI CRM and an HRMS",
+      "Implemented REST APIs, sign-in and permissions, RabbitMQ message queues and background jobs",
+      "Built RediDial's AI features: tool calling, retrieval and agents",
+      "Managed the production deployments of these applications on AWS",
     ],
+    award: "Best Performance Award",
     url: "https://sterlingstech.com/",
   },
   {
     company: "Bredwares Technologies",
     title: "Full Stack Developer",
-    startYear: "Sept, 2024",
-    endYear: "March, 2025",
+    location: "Islamabad",
+    startYear: "Sep 2024",
+    endYear: "Mar 2025",
     description:
-      "Built application backends and desktop tooling from scratch, with ongoing maintenance and feature delivery.",
+      "Built a desktop app and a web backend from scratch, then maintained both.",
     highlights: [
-      "Built Ytmatic web app and Tracker Electron desktop app from scratch",
-      "Maintained production features across API integration, auth flows, and dynamic dashboards",
-      "Delivered responsive UI components with React.js and Next.js",
+      "Built the Tracker desktop app with React and Electron",
+      "Built the backend of the Ytmatic web app",
+      "Worked on API integrations, sign-in flows and dashboards in React and Next.js",
     ],
+    award: "Employee of the Month",
     url: "https://www.bredwares.com/",
   },
   {
     company: "Agile Vectors",
-    title: "MERN Stack Developer [Apprenticeship]",
-    startYear: "Aug, 2024",
-    endYear: "Sept, 2024",
+    title: "MERN Stack Apprentice",
+    location: "Islamabad",
+    startYear: "Jul 2024",
+    endYear: "Aug 2024",
     description:
-      "Contributed to client platforms with API integration and Next.js frontend development.",
+      "80-hour apprenticeship in React, Next.js, Node.js, Express, MySQL and Git.",
     highlights: [
-      "Worked on Hello Entertainer — API integration and frontend with Next.js",
-      "Contributed to Sanabil mobile-financing flows using modern web stack",
+      "Worked on Hello Entertainer: API integration and a Next.js frontend",
+      "Contributed to Sanabil's mobile-financing flows",
     ],
     url: "https://www.agilevectors.com/",
   },
   {
     company: "Maidaan",
     title: "Web Developer",
-    startYear: "July, 2023",
-    endYear: "Aug, 2024",
+    location: "Islamabad",
+    startYear: "Jul 2023",
+    endYear: "Aug 2024",
     description:
-      "Developed and maintained responsive, SEO-optimised marketing and e-commerce websites with a focus on performance and maintainability.",
+      "Built and maintained responsive, search-optimised business and e-commerce websites.",
     highlights: [
-      "Built dynamic frontends with HTML, CSS, JavaScript, React.js, and Next.js",
-      "Optimised structure and performance for engagement and search rankings",
-      "Collaborated with Git-based workflows for ongoing site maintenance",
+      "Built dynamic frontends with React and Next.js",
+      "Improved site structure and performance for engagement and search rankings",
     ],
     url: "https://www.themaidaan.com/",
   },

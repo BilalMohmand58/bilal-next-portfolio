@@ -51,11 +51,16 @@ export default function Works() {
             </div>
             <p className="text-xs text-muted mt-1 uppercase tracking-wide">
               {work.startYear}
-              {work.endYear ? ` – ${work.endYear}` : ""}
+              {work.endYear ? ` – ${work.endYear}` : ""} · {work.location}
             </p>
             <p className="text-sm text-muted mt-3 leading-relaxed">
               {work.description}
             </p>
+            {work.award && (
+              <p className="text-sm font-medium text-accent mt-2">
+                {work.award}
+              </p>
+            )}
             {work.highlights && work.highlights.length > 0 && (
               <ul className="mt-4 space-y-2">
                 {work.highlights.map((item) => (
@@ -83,6 +88,13 @@ export default function Works() {
         <p className="text-sm text-muted mt-3 leading-relaxed max-w-xl">
           {education.school}
         </p>
+      </div>
+
+      <div className="mt-10">
+        <h2 className="font-display text-xl font-semibold text-ink mb-3">
+          Languages
+        </h2>
+        <p className="text-sm text-muted">English (C1, IELTS) and Urdu</p>
       </div>
 
       <p className="mt-10 text-sm text-muted">

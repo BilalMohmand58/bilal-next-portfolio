@@ -15,9 +15,9 @@ export default function BlogPosts() {
   let allBlogs = getBlogPosts();
 
   return (
-    <section className="p-6">
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight">
-        My Latest Blogs
+    <section className="pb-8">
+      <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-8">
+        Blog
       </h1>
       <div>
         {allBlogs
@@ -38,30 +38,30 @@ export default function BlogPosts() {
               <div className="w-full flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-1 sm:space-y-0 sm:space-x-3">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-lg font-semibold text-gray-900 dark:text-white hover:underline"
+                  className="font-display text-lg font-semibold text-ink hover:text-accent transition-colors"
                 >
                   {post.metadata.title}
                 </Link>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                <p className="text-sm text-muted">
                   {formatDate(post.metadata.publishedAt, false)}
                 </p>
               </div>
 
               {/* Excerpt */}
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-muted leading-relaxed">
                 {post.metadata.summary}
               </p>
 
               {/* Read More Button */}
               <Link
                 href={`/blog/${post.slug}`}
-                className="text-sm text-blue-500 dark:text-blue-400 hover:underline mt-3"
+                className="text-sm text-accent underline-offset-4 hover:underline mt-3"
               >
                 Read More
               </Link>
 
               {/* Line Separator */}
-              <div className="border-t border-gray-300 dark:border-gray-700 my-3" />
+              <div className="border-t border-line my-3" />
             </div>
           ))}
       </div>

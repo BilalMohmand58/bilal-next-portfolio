@@ -1,4 +1,4 @@
-import { metaData, phoneNumber, skills, socialLinks } from "app/config";
+import { emailAddress, metaData, phoneNumber, skills, socialLinks } from "app/config";
 import type { Project } from "app/projects/project-data";
 import {
   education,
@@ -23,7 +23,7 @@ export function personSchema() {
     image: `${metaData.baseUrl}/profile.png`,
     jobTitle: metaData.jobTitle,
     description: metaData.description,
-    email: "bilalahmadkhan1729@gmail.com",
+    email: emailAddress,
     telephone: phoneNumber,
     address: {
       "@type": "PostalAddress",
@@ -62,7 +62,7 @@ export function projectsItemListSchema(projects: Project[]) {
     "@type": "ItemList",
     name: "Projects by Bilal Ahmad",
     description:
-      "Production products and client websites by Bilal Ahmad — fintech, AI CRM, HRMS, and more.",
+      "Products and client websites by Bilal Ahmad.",
     numberOfItems: projects.length,
     itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",
@@ -71,7 +71,10 @@ export function projectsItemListSchema(projects: Project[]) {
         "@type": "SoftwareApplication",
         name: project.title,
         description: project.description,
-        url: project.liveUrl || project.githubUrl,
+        url:
+          project.category === "product"
+            ? `${metaData.baseUrl}/projects/${project.slug}`
+            : project.liveUrl,
         applicationCategory: project.category === "product" ? "BusinessApplication" : "WebApplication",
         operatingSystem: "Web",
         author: { "@id": `${metaData.baseUrl}/#person` },

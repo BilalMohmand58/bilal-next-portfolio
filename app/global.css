@@ -50,6 +50,11 @@
   --sh-entity: #e25a1c;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 html {
   min-width: 360px;
   scroll-behavior: smooth;
@@ -131,11 +136,7 @@ body::before {
   @apply m-0;
 }
 
-.prose h2,
-h3,
-h4,
-h5,
-h6 {
+.prose :is(h2, h3, h4, h5, h6) {
   @apply font-medium tracking-tight !important;
 }
 

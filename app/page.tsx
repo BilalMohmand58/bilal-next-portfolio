@@ -3,10 +3,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Download, ArrowUpRight, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
-import { metaData, skills, socialLinks } from "./config";
+import { metaData, skillGroups, socialLinks } from "./config";
 import { featuredProjects } from "./projects/project-data";
 import { workExperiences, education } from "./works/work-experience-data";
-import { ProjectPreview } from "./components/project-preview";
+import { Contact } from "./components/contact";
+import { ProjectRow } from "./components/project-row";
 import { JsonLd } from "./components/json-ld";
 import { homePageSchema } from "./lib/structured-data";
 
@@ -52,9 +53,10 @@ export default function Page() {
             apps.
           </p>
           <p className="animate-fade-up stagger-3 text-muted text-sm sm:text-base max-w-xl leading-relaxed mb-6">
-            Building secure payment flows, multi-tenant CRM systems, and
-            responsive product UIs with React, Next.js, and Node.js — end to
-            end.
+            I&apos;ve shipped a payments platform, an AI CRM and an HR system
+            with React, Next.js and Node.js, from the first screen to
+            production on AWS. Now building enterprise software with React and
+            .NET at {latestRole.company}.
           </p>
           <div className="animate-fade-up stagger-4 flex flex-wrap items-center gap-3">
             <Link
@@ -120,7 +122,7 @@ export default function Page() {
               Featured work
             </h2>
             <p className="text-muted text-sm mt-1">
-              Live production products — fintech, AI CRM, HR, and gaming.
+              Fintech, AI CRM, HR, gaming, point of sale and real estate.
             </p>
           </div>
           <Link
@@ -137,7 +139,7 @@ export default function Page() {
             <li
               key={project.title}
               className={[
-                "group py-5 animate-fade-up",
+                "animate-fade-up",
                 index === 0 && "stagger-1",
                 index === 1 && "stagger-2",
                 index === 2 && "stagger-3",
@@ -146,48 +148,7 @@ export default function Page() {
                 .filter(Boolean)
                 .join(" ")}
             >
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="grid sm:grid-cols-[200px_1fr_auto] gap-4 sm:gap-6 items-center"
-              >
-                <ProjectPreview
-                  image={project.image}
-                  url={project.liveUrl}
-                  title={project.title}
-                  accent={project.accent}
-                  className="w-full"
-                />
-                <div>
-                  <div className="flex items-baseline gap-3 flex-wrap">
-                    <h3 className="font-display text-lg font-semibold text-ink group-hover:text-accent transition-colors">
-                      {project.title}
-                    </h3>
-                    <span className="text-xs text-muted">{project.year}</span>
-                  </div>
-                  <p className="text-sm text-muted mt-2 leading-relaxed max-w-2xl">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs text-muted border border-line px-2 py-0.5"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1 text-sm text-accent opacity-80 group-hover:opacity-100 transition-opacity">
-                  Live
-                  <ArrowUpRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </span>
-              </a>
+              <ProjectRow project={project} />
             </li>
           ))}
         </ul>
@@ -200,14 +161,23 @@ export default function Page() {
         <p className="text-muted text-sm mb-4">
           Tools I use to ship secure, scalable products.
         </p>
-        <div className="flex flex-wrap gap-2">
-          {skills.map((skill) => (
-            <span
-              key={skill}
-              className="text-sm text-ink border border-line px-3 py-1.5 hover:border-accent hover:text-accent transition-colors"
-            >
-              {skill}
-            </span>
+        <div className="grid sm:grid-cols-2 gap-x-12 gap-y-7">
+          {skillGroups.map((group) => (
+            <div key={group.name}>
+              <h3 className="font-display text-base font-semibold text-ink mb-3">
+                {group.name}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="text-sm text-ink border border-line px-3 py-1.5 hover:border-accent hover:text-accent transition-colors"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
@@ -260,36 +230,23 @@ export default function Page() {
           <p className="text-sm text-muted mt-3 leading-relaxed">
             {education.school}
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={socialLinks.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-accent hover:underline underline-offset-4"
-            >
-              WhatsApp
-            </a>
-            <span className="text-line">·</span>
-            <a
-              href={socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-accent hover:underline underline-offset-4"
-            >
-              LinkedIn
-            </a>
-            <span className="text-line">·</span>
-            <a
-              href={socialLinks.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-accent hover:underline underline-offset-4"
-            >
-              GitHub
-            </a>
-          </div>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink mt-8 mb-4 border-b border-line pb-3">
+            Awards
+          </h2>
+          <ul className="space-y-3">
+            {workExperiences
+              .filter((work) => work.award)
+              .map((work) => (
+                <li key={work.company}>
+                  <p className="font-medium text-ink">{work.award}</p>
+                  <p className="text-sm text-muted">{work.company}</p>
+                </li>
+              ))}
+          </ul>
         </div>
       </section>
+
+      <Contact />
     </div>
   );
 }
